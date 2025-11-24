@@ -1,0 +1,11 @@
+# Lynx Wiki
+- [[Home]]
+- [[Getting Started]]
+- [[Language Overview]]
+- [[Design Philosophy]]
+- [[Runtime Architecture]]
+- [[CLI Guide]]
+- [[Roadmap]]
+- [[Contribution Guide]]
+- [[FAQ]]
+- [[License]]
