@@ -1,0 +1,1 @@
+All trademarks and external technologies referenced belong to their respective owners.
