@@ -30,7 +30,7 @@ Lynx aims to create a developer-friendly, expressive, and scalable language by:
 - Compiler/runtime optimizations  
 - REPL and scripting support  
 
----
+--
 
 ## 🛠 Requirements
 
@@ -38,22 +38,6 @@ Lynx aims to create a developer-friendly, expressive, and scalable language by:
 - **CMake 3.26+**  
 - **Boehm Garbage Collector**  
 - *(Optional)* LLVM or compatible JIT backend  
-
----
-
-## 🧪 CLI Commands
-
-Create a new project:
-
-```
-make cli ARGS="create --project toy --type window"
-```
-
-Generate a new module:
-
-```
-make cli ARGS="generate --subcommand module --name chat --project ./toy"
-```
 
 ---
 
@@ -72,12 +56,93 @@ make cli ARGS="generate --subcommand module --name chat --project ./toy"
 
 ---
 
-## 🔗 Repository
 
-GitHub: **https://github.com/kofinder/Lynx**
+## 🧪 CLI Commands
+
+Create a new project:
+
+```
+make cli ARGS="create --project toy --type window"
+```
+
+Generate a new module:
+
+```
+make cli ARGS="generate --subcommand module --name chat --project ./toy"
+```
 
 ---
 
-## 🦊 Footer
-
-Lynx — *Designed for clarity, built for experimentation, evolving for the future.*  
+## Execution Pipeline
+```
+ +-----------------------+
+  |   System Modules      |
+  |  (SystemModuleLoader) |
+  +-----------+-----------+
+            |
+              v
+  +-----------------------+
+  |   LLVM Initialization |
+  | (initializeLLVM())    |
+  +-----------+-----------+
+              |
+              v
+  +-----------------------+
+  |    Load Sources       |
+  |  (loadSources())      |
+  +-----------+-----------+
+              |
+              v
+  +-----------------------+
+  |   Parse Sources       |
+  |  (parseSource())      |
+  +-----------+-----------+
+              |
+              v
+  +-----------------------+
+  | Semantic Analysis     |
+  |  (analyzeSource())    |
+  +-----------+-----------+
+              |
+              v
+  +-----------------------+
+  |   IR Generation       |
+  |  (generateIR())       |
+  |  - CoreManager init   |
+  |    (MemoryManager,    |
+  |     GC, Threads,      |
+  |     Scheduler,        |
+  |     Interop, Bindings)|
+  +-----------+-----------+
+              |
+              v
+  +-----------------------+
+  |       Linking         |
+  |   (linking())         |
+  +-----------+-----------+
+              |
+              v
+  +-----------------------+
+  |      LTO Phase        |
+  |  (performLTO())       |
+  +-----------+-----------+
+              |
+              v
+  +-----------------------+
+  |     JIT Execution     |
+  |   (executeJIT())      |
+  |  - Runtime allocation |
+  |  - GC & dashboard    |
+  |  - MemoryManager leak |
+  |    reporting          |
+  +-----------+-----------+
+              |
+              v
+  +-----------------------+
+  |      Shutdown         |
+  |  (CoreManager,        |
+  |   threads, scheduler, |
+  |   GC dashboard stop)  |
+  +-----------------------+
+```
+-------
