@@ -1,4 +1,3 @@
-# CLI Guide
 
 - create project: ``lynx create --project toy --type window"``
 
